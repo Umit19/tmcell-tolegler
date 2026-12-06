@@ -255,7 +255,7 @@ class RemoteConfigService {
       client.close(force: true);
     }
 
-    return {
+    return <String, dynamic>{
       'aktif': true,
       'duyuru':
           'Üns beriň: Töleg geçireniňizde IBAN hasabyna ugradan çek/dekuwuny ibermegi ýatdan çykarmaň.',
@@ -1930,6 +1930,7 @@ class _AnaEkranState extends State<AnaEkran> {
     );
   }
 }
+
 class BildirimlerSayfasi extends StatefulWidget {
   final String userName;
   final String userPhone;
@@ -3736,6 +3737,7 @@ class _TerminalOdemesiSayfasiState extends State<TerminalOdemesiSayfasi> {
     );
   }
 }
+
 class AlemTvOdemesiSayfasi extends StatefulWidget {
   final String whatsappNumber;
   final bool odemeZorunlu;
@@ -4080,7 +4082,9 @@ class _AlemTvOdemesiSayfasiState extends State<AlemTvOdemesiSayfasi> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              tr ? 'Alem TV TL Tutarı:' : 'Alem TV TL mukdary:',
+                              tr
+                                  ? 'Alem TV TL Tutarı:'
+                                  : 'Alem TV TL mukdary:',
                               style: const TextStyle(
                                 color: Color(0xFF9CA3AF),
                                 fontSize: 13,
@@ -5955,7 +5959,7 @@ class _ProfilAyarlarSayfasiState extends State<ProfilAyarlarSayfasi> {
                           value: _tone,
                           dropdownColor: const Color(0xFF141821),
                           style: const TextStyle(
-                            color: Colors.FF38BDF8,
+                            color: Color(0xFF38BDF8),
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
                           ),
