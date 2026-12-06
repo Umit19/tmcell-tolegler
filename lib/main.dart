@@ -793,7 +793,6 @@ class _AnaEkranState extends State<AnaEkran> {
   late String currentUserGmail;
   late String currentUserPhone;
 
-  // Sistem ayarları yalnızca config.json üzerinden yönetilir; müşteri değiştiremez.
   String bankName = 'Garanti';
   String accountHolder = 'UMYTJAN BALTAYEV';
   String ibanAccount = 'TR06 0006 2000 0050 0006 8977 73';
