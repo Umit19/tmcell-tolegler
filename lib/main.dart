@@ -13,7 +13,27 @@ void playPaymentSuccessSound() {
     HapticFeedback.mediumImpact();
     SystemSound.play(SystemSoundType.click);
   } catch (_) {}
+}Future<void> wpBildirimGonder({
+  required String islem,
+  required String tutar,
+  required String not,
+}) async {
+  const String telefon = "905414509294";
+  final String mesaj =
+      "Yeni Islem Talebi\n"
+      "Islem: $islem\n"
+      "Tutar: $tutar\n"
+      "Not: $not";
+
+  final Uri uri = Uri.parse(
+    "https://wa.me/$telefon?text=${Uri.encodeComponent(mesaj)}",
+  );
+
+  if (await canLaunchUrl(uri)) {
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
 }
+
 
 void main() {
   runApp(const TmcellToleglerApp());
