@@ -546,6 +546,19 @@ class _MainShellScreenState extends State<MainShellScreen> {
             icon: const Icon(Icons.copy, size: 16),
             label: const Text('Özet Mesajy Göçür'),
           ),
+ElevatedButton.icon(
+  onPressed: () {
+    Navigator.pop(ctx);
+    wpBildirimGonder(
+      islem: "Ozet / Siparis",
+      tutar: "Tutar / Paket",
+      not: summaryText,
+    );
+  },
+  icon: const Icon(Icons.chat, size: 16),
+  label: const Text("WhatsApp ile Bildir"),
+),
+
         ],
       ),
     );
