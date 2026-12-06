@@ -13,7 +13,7 @@ void playPaymentSuccessSound() {
     HapticFeedback.mediumImpact();
     SystemSound.play(SystemSoundType.click);
   } catch (_) {}
-}Future<void> wpBildirimGonder({
+Future<void> wpBildirimGonder(
   required String islem,
   required String tutar,
   required String not,
