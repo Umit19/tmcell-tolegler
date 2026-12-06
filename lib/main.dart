@@ -27,7 +27,7 @@ class RemoteConfigService {
   static const String _configUrl =
       'https://raw.githubusercontent.com/Umit19/tmcell-tolegler/main/config.json';
 
-  static Future> fetchConfig() async {
+  static Future fetchConfig() async {
     final HttpClient client = HttpClient();
     try {
       client.connectionTimeout = const Duration(seconds: 6);
@@ -41,7 +41,7 @@ class RemoteConfigService {
       if (response.statusCode == 200) {
         final bodyStr = await response.transform(utf8.decoder).join();
         final decoded = jsonDecode(bodyStr);
-        if (decoded is Map<String, dynamic>) {
+        if (decoded is Map) {
           return decoded;
         }
       }
