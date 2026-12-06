@@ -35,8 +35,6 @@ jobs:
             cp /tmp/pubspec_backup.yaml pubspec.yaml 2>/dev/null || true
             cp /tmp/main_backup.dart lib/main.dart 2>/dev/null || true
           fi
-
-
       - name: Get dependencies
         run: flutter pub get
 
