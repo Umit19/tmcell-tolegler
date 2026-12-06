@@ -17,6 +17,36 @@ void playPaymentSuccessSound() {
     SystemSound.play(SystemSoundType.click);
   } catch (_) {}
 }
+class RemoteConfigService {
+  static const String _configUrl =
+      'https://raw.githubusercontent.com/Umit19/tmcell-tolegler/main/config.json';
+
+  static Future> fetchConfig() async {
+    try {
+      final uri = Uri.parse(
+        '$_configUrl?t=${DateTime.now().millisecondsSinceEpoch}',
+      );
+      final response = await http
+          .get(uri, headers: {'Cache-Control': 'no-cache'})
+          .timeout(const Duration(seconds: 6));
+
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic>) {
+          return decoded;
+        }
+      }
+    } catch (_) {}
+
+    return {
+      'aktif': true,
+      'duyuru':
+          'Üns beriň: Töleg geçireniňizde IBAN hasabyna ugradan çek/dekuwuny ibermegi ýatdan çykarmaň.',
+      'whatsapp_numara': '905414509294',
+      'manat_tl_kuru': 4.0,
+    };
+  }
+}
 
 Future<void> wpBildirimGonder({
   required String islem,
