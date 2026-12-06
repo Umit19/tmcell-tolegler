@@ -1,0 +1,22 @@
+{
+  "aktif": true,
+  "duyuru": "Üns beriň: Töleg geçireniňizde IBAN hasabyna ugradan çek/dekuwuny ibermegi ýatdan çykarmaň.",
+  "whatsapp_numara": "905414509294",
+  "manat_tl_kuru": 4.0,
+  "iban_bilgileri": [
+    {
+      "banka": "Garanti",
+      "ad_soyad": "UMYTJAN BALTAYEV",
+      "iban": "TR06 0006 2000 0050 0006 8977 73"
+    }
+  ],
+  "hizmetler": {
+    "tmcell_tolegleri": true,
+    "internet_bukjalary": true,
+    "wifi": true,
+    "belet_film": true,
+    "alem_tv": true,
+    "terminal": true,
+    "bilet": true
+  }
+}
