@@ -1,7 +1,7 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 
 void main() {
@@ -28,21 +28,27 @@ class RemoteConfigService {
       'https://raw.githubusercontent.com/Umit19/tmcell-tolegler/main/config.json';
 
   static Future> fetchConfig() async {
+    final HttpClient client = HttpClient();
     try {
+      client.connectionTimeout = const Duration(seconds: 6);
       final uri = Uri.parse(
         '$_configUrl?t=${DateTime.now().millisecondsSinceEpoch}',
       );
-      final response = await http
-          .get(uri, headers: {'Cache-Control': 'no-cache'})
-          .timeout(const Duration(seconds: 6));
+      final request = await client.getUrl(uri);
+      request.headers.set('Cache-Control', 'no-cache');
+      final response = await request.close().timeout(const Duration(seconds: 6));
 
       if (response.statusCode == 200) {
-        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        final bodyStr = await response.transform(utf8.decoder).join();
+        final decoded = jsonDecode(bodyStr);
         if (decoded is Map<String, dynamic>) {
           return decoded;
         }
       }
-    } catch (_) {}
+    } catch (_) {
+    } finally {
+      client.close(force: true);
+    }
 
     return {
       'aktif': true,
@@ -300,7 +306,8 @@ class _AnaEkranState extends State<AnaEkran> {
 
   @override
   Widget build(BuildContext context) {
-    final double manatTutar = double.tryParse(_tutarCtrl.text.replaceAll(',', '.')) ?? 0;
+    final double manatTutar =
+        double.tryParse(_tutarCtrl.text.replaceAll(',', '.')) ?? 0;
     final double tlTutar = manatTutar * manatTlKuru;
 
     return Scaffold(
@@ -404,7 +411,8 @@ class _AnaEkranState extends State<AnaEkran> {
                 islem: _islemCtrl.text.trim().isEmpty
                     ? 'Töleg'
                     : _islemCtrl.text.trim(),
-                tutar: '${_tutarCtrl.text.trim()} TMT (${tlTutar.toStringAsFixed(2)} TL)',
+                tutar:
+                    '${_tutarCtrl.text.trim()} TMT (${tlTutar.toStringAsFixed(2)} TL)',
                 not: _notCtrl.text.trim(),
                 gecseSuratIberilsin: _suratIberilsin,
                 telefon: whatsappNumber,
